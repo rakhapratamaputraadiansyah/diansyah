@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rakha Future Web</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:linear-gradient(
+    135deg,
+    #0f172a,
+    #1e293b,
+    #0f172a);
+}
+
+.bg{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,0.1);
+    animation:float 15s infinite linear;
+}
+
+.circle:nth-child(1){
+    width:300px;
+    height:300px;
+    left:-100px;
+    top:10%;
+}
+
+.circle:nth-child(2){
+    width:200px;
+    height:200px;
+    right:-50px;
+    top:60%;
+}
+
+.circle:nth-child(3){
+    width:150px;
+    height:150px;
+    left:60%;
+    top:-50px;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0) rotate(0deg);
+    }
+    100%{
+        transform:translateY(-100px) rotate(360deg);
+    }
+}
+
+.card{
+    position:relative;
+    z-index:10;
+    width:90%;
+    max-width:700px;
+    text-align:center;
+    padding:40px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:25px;
+    color:white;
+    box-shadow:0 0 40px rgba(0,255,255,0.2);
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:15px;
+}
+
+.gradient{
+    background:linear-gradient(90deg,#00f5ff,#00ff88);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+p{
+    color:#cbd5e1;
+    margin-bottom:30px;
+    line-height:1.8;
+}
+
+button{
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(90deg,#00f5ff,#00ff88);
+    color:black;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 30px #00f5ff;
+}
+
+.counter{
+    margin-top:25px;
+    font-size:22px;
+    font-weight:bold;
+    color:#00ff88;
+}
+</style>
+</head>
+<body>
+
+<div class="bg">
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+</div>
+
+<div class="card">
+    <h1><span class="gradient">RAKHA FUTURE WEB</span></h1>
+
+    <p>
+        Website futuristik modern dengan animasi keren,
+        efek glassmorphism, dan tampilan premium.
+        Cocok untuk portfolio, project GitHub, maupun landing page.
+    </p>
+
+    <button onclick="klik()">Klik Aku 🚀</button>
+
+    <div class="counter" id="counter">
+        Total Klik: 0
+    </div>
+</div>
+
+<script>
+let total = 0;
+
+function klik(){
+    total++;
+    document.getElementById("counter").innerHTML =
+    "Total Klik: " + total;
+
+    document.body.style.background =
+    `linear-gradient(
+    ${Math.random()*360}deg,
+    hsl(${Math.random()*360},80%,30%),
+    hsl(${Math.random()*360},80%,20%)
+    )`;
+}
+</script>
+
+</body>
+</html>
